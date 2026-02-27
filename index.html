@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURACLE | Where Aura Meets Miracle</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(135deg,#f3e7ff,#fff5fb);
+    color:#333;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    backdrop-filter:blur(10px);
+    background:rgba(255,255,255,0.6);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    z-index:1000;
+}
+
+nav h2{
+    color:#a64ac9;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#5e35b1;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#a64ac9;
+}
+
+.cart-badge{
+    background:#a64ac9;
+    color:white;
+    padding:3px 8px;
+    border-radius:50%;
+    font-size:12px;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:50px;
+    color:#a64ac9;
+}
+
+.hero p{
+    font-size:18px;
+    margin:10px 0;
+}
+
+.btn{
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    background:#a64ac9;
+    color:white;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    background:#7b1fa2;
+}
+
+/* SECTION */
+section{
+    padding:100px 40px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:30px;
+    color:#5e35b1;
+}
+
+/* PRODUCTS */
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.7);
+    backdrop-filter:blur(10px);
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    border-radius:15px;
+}
+
+.card h3{
+    margin:10px 0;
+}
+
+input[type="number"]{
+    width:60px;
+    padding:5px;
+}
+
+/* CART */
+.cart-box{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* FORM */
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+.success{
+    background:#e6ffe6;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+}
+
+/* CONTACT */
+.contact-box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* ANIMATION */
+.fade-in{
+    opacity:0;
+    transform:translateY(30px);
+    transition:1s;
+}
+
+.fade-in.visible{
+    opacity:1;
+    transform:translateY(0);
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:#f3d1ff;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<h2>✨ AURACLE</h2>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#shop">Shop</a></li>
+<li><a href="#cart">Cart <span class="cart-badge" id="cartCount">0</span></a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+<h1>Where Aura Meets Miracle ✨</h1>
+<p>Adorable Gift Boxes • Stickers • Charms • Bookmarks</p>
+<button class="btn" onclick="document.getElementById('shop').scrollIntoView()">Shop Now</button>
+</div>
+
+<!-- SHOP -->
+<section id="shop" class="fade-in">
+<h2 class="section-title">Our Products</h2>
+<div class="products" id="productList"></div>
+</section>
+
+<!-- CART -->
+<section id="cart" class="fade-in">
+<h2 class="section-title">Your Cart</h2>
+<div class="cart-box">
+<div id="cartItems"></div>
+<h3>Total: ₹<span id="total">0</span></h3>
+</div>
+</section>
+
+<!-- CHECKOUT -->
+<section id="checkout" class="fade-in">
+<h2 class="section-title">Checkout</h2>
+<form onsubmit="placeOrder(event)">
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="text" id="phone" placeholder="Phone Number" required>
+<textarea id="address" placeholder="Full Address" required></textarea>
+<input type="text" id="pincode" placeholder="Pincode" required>
+
+<p>Payment: Cash on Delivery ✔</p>
+<p>UPI (Coming Soon)</p>
+
+<button class="btn" type="submit">Confirm Order</button>
+</form>
+
+<div id="orderSuccess"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="fade-in">
+<h2 class="section-title">Contact Us 💌</h2>
+<div class="contact-box">
+<form onsubmit="sendMessage(event)">
+<input type="text" placeholder="Your Name" required>
+<input type="email" placeholder="Your Email" required>
+<textarea placeholder="Your Message" required></textarea>
+<button class="btn">Send Message</button>
+</form>
+</div>
+</section>
+
+<footer>
+© 2026 AURACLE | Follow us @_auraclee_
+</footer>
+
+<script>
+const products=[
+{id:1,name:"Aesthetic Gift Box",price:499,img:"https://via.placeholder.com/300"},
+{id:2,name:"Harry Potter Stickers",price:199,img:"https://via.placeholder.com/300"},
+{id:3,name:"Cute Charms",price:149,img:"https://via.placeholder.com/300"},
+{id:4,name:"Anime Bookmarks",price:99,img:"https://via.placeholder.com/300"}
+];
+
+let cart=[];
+
+function displayProducts(){
+let html="";
+products.forEach(p=>{
+html+=`
+<div class="card">
+<img src="${p.img}">
+<h3>${p.name}</h3>
+<p>₹${p.price}</p>
+<input type="number" min="1" value="1" id="qty${p.id}">
+<button class="btn" onclick="addToCart(${p.id})">Add to Cart</button>
+</div>`;
+});
+document.getElementById("productList").innerHTML=html;
+}
+displayProducts();
+
+function addToCart(id){
+let qty=parseInt(document.getElementById("qty"+id).value);
+let product=products.find(p=>p.id===id);
+cart.push({...product,quantity:qty});
+updateCart();
+}
+
+function updateCart(){
+let html="";
+let total=0;
+cart.forEach((item,index)=>{
+html+=`<p>${item.name} x ${item.quantity} - ₹${item.price*item.quantity}
+<button onclick="removeItem(${index})">X</button></p>`;
+total+=item.price*item.quantity;
+});
+document.getElementById("cartItems").innerHTML=html;
+document.getElementById("total").innerText=total;
+document.getElementById("cartCount").innerText=cart.length;
+}
+
+function removeItem(index){
+cart.splice(index,1);
+updateCart();
+}
+
+function placeOrder(e){
+e.preventDefault();
+if(cart.length===0){alert("Cart is empty");return;}
+let orderId="AUR"+Math.floor(Math.random()*100000);
+document.getElementById("orderSuccess").innerHTML=
+`<div class="success">
+<h3>Order Placed Successfully 🎉</h3>
+<p>Order ID: ${orderId}</p>
+<p>Payment Mode: Cash on Delivery</p>
+</div>`;
+cart=[];
+updateCart();
+}
+
+function sendMessage(e){
+e.preventDefault();
+alert("Message Sent! We'll contact you soon 💜");
+}
+
+/* Scroll animation */
+const faders=document.querySelectorAll(".fade-in");
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+}
+});
+});
+faders.forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
